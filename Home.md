@@ -11,4 +11,4 @@ Main functions**
     The user takes the survey that will match the dog breed to the user.
     After the survey the user will get a list of most compatible dog breeds. 
  **3.Adopt a dog**
-    Searches our database and finds what 
+    Searches our database and finds the dog from our database.
