@@ -26,3 +26,13 @@ Bad:
     ...
     </TextView>
 ```
+
+### Attribute Ordering
+For XML attributes, each should be on their own line. Order them based on the following?
+* id
+* style
+* layout width and layout height
+* other layout attributes, sorted alphabetically
+* remaining attributes, sorted alphabetically
+
+Or if you are lazy, use Crtl/Cmd+Shift+L periodically.
