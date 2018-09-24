@@ -66,7 +66,7 @@ Good:
 try {
     // Some I/O code
 }
-catch ( IOException e) {
+catch ( IOException e ) {
   stream.close();
   log.d( e );
 }
