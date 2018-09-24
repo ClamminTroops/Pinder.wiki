@@ -1,5 +1,4 @@
-# Coding Standards
-## Intro
+# Intro
 Beauty. It's all about beauty. Well, and maintenance. And cooperation. 
 <br/>
 <br/>
