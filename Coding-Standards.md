@@ -20,7 +20,7 @@ Good:
     </TextView`
 <br/>
 Bad:
-`<TextView
+```<TextView
     android::id="bottomMessage"
     ...
-    </TextView`
+    </TextView```
