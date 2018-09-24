@@ -54,3 +54,27 @@ Strings should be organized alphabetically with a newline between locations.
 
 ### Other resources
 Should you be working with other resources, reference [this](https://jeroenmols.com/blog/2016/03/07/resourcenaming/) document for styling.
+
+# Java
+## Exceptions
+You should check for exceptions anywhere they might occur, even if the _shouldn't_ occur. The most common places for these are accessing data structures that could have null references and with I/O. The goal is to make it impossible for our program to crash.
+
+### Handling Exceptions
+**Never** just ignore exceptions. At a bare minimum log the error message. An equally grievous sin is catching generic exceptions. We want to catch and handle the exceptions we anticipate, but if another occurs, we want to it throw. I know I said our goal was to get our program not to crash, which is true, but we need to be able to find unknown issues.
+Good:
+```Java
+try {
+    // Some I/O code
+}
+catch ( IOException e) {
+  stream.close();
+  log.d( e );
+}
+```
+Extra Bad:
+```Java
+try {
+    // Some I/O code
+}
+catch ( Exception e ) { }
+```
