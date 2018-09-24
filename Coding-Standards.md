@@ -47,6 +47,7 @@ Good:
 ```
 Bad:
 ```XML
-<reousrce name="areYouSurePopUpText" value="Are you sure you want to launch Pinder?">
+<resource name="areYouSurePopUpText" value="Are you sure you want to launch Pinder?">
 ```
 
+Strings should be organized by alphabetically with a newline between locations.
