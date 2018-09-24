@@ -16,13 +16,17 @@ Each View will have an Id associated with it. Id must meet the following criteri
 + Append the type of view onto the end of the name (for common views, acronyms are allowed)
 <br/>
 Good:
-`<TextView
+`''XML
+<TextView
     android::id="errorMesssageTv"
     ...
-    </TextView`
+    </TextView
+```
 <br/>
 Bad:
-```<TextView
+```XML
+<TextView
     android::id="bottomMessage"
     ...
-    </TextView```
+    </TextView
+```
