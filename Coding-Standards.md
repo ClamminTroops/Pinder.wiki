@@ -42,12 +42,12 @@ Or if you are lazy, use Crtl/Cmd+Shift+L periodically.
 Strings should be named based on <location>_<description> where the location is the place where it is used, generally the activity. If it is a generic string, used multiple times throughout the app such as "Done" use "all" for the location. If used specifically 
 Good:
 ```XML
-<resource name="all_save" value="Save">
-<resource name="mainActivity_confirmStart" value="Are you sure you want to launch Pinder?">
+<string name="all_save">Save</string>
+<resource name="mainActivity_confirmStart">Are you sure you want to launch Pinder?"</string>
 ```
 Bad:
 ```XML
-<resource name="areYouSurePopUpText" value="Are you sure you want to launch Pinder?">
+<string name="areYouSurePopUpText">Are you sure you want to launch Pinder?"</string>
 ```
 
 Strings should be organized alphabetically with a newline between locations.
@@ -68,7 +68,7 @@ try {
 }
 catch ( IOException e ) {
   stream.close();
-  log.d( e );
+  log.e( e );
 }
 ```
 Extra Bad:
@@ -77,4 +77,20 @@ try {
     // Some I/O code
 }
 catch ( Exception e ) { }
+```
+
+## Code blocks
+Use standard bracing or the opening brace of a block on the same line as the statement that opens it.
+Good:
+```Java
+for (int i = 0; i < 10; i++) {
+    ...
+}
+```
+Bad:
+```Java
+for (int i = 0; i < 10; i++) 
+{
+    ...
+}
 ```
