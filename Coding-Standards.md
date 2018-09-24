@@ -11,9 +11,8 @@ When working in a multi-person project the reality is that other people will hav
 <br/>
 Each View will have an Id associated with it. Id must meet the following criteria.
 <br/>
-+ The user should know exactly what view is being referenced when the name is read
-<br/>
-+ Append the type of view onto the end of the name (for common views, acronyms are allowed)
++ +The user should know exactly what view is being referenced when the name is read
++ +Append the type of view onto the end of the name (for common views, acronyms are allowed)
 <br/>
 Good:
 `''XML
