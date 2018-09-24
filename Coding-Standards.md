@@ -50,4 +50,7 @@ Bad:
 <resource name="areYouSurePopUpText" value="Are you sure you want to launch Pinder?">
 ```
 
-Strings should be organized by alphabetically with a newline between locations.
+Strings should be organized alphabetically with a newline between locations.
+
+### Other resources
+Should you be working with other resources, reference [this](https://jeroenmols.com/blog/2016/03/07/resourcenaming/) document for styling.
