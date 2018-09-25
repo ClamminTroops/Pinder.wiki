@@ -124,7 +124,7 @@ Extra Bad:
 
 ### Functions
 Functions should be lowerCamelCased. Event handlers are named as ```on<exact view id><event>```.
-Good
+Good:
 ```Java
 public void onStartGameBtnPressed(...) { ... }
 public void onModeSelectSpinnerSelectionChanged(...) { ... }
@@ -137,6 +137,7 @@ public void newSelection(...) { ... }
 
 ### Variables
 Variables should be lowerCamelCased. If variable is an instance of a view, it should share a name with that view Id unless it will be absolutely obvious which view it refers to.
+
 Good:
 ```Java
 EditText usernameEt = findViewById(R.id.usernameEt);
@@ -150,4 +151,42 @@ et.getText().toString();
 Bad:
 ```Java
 EditText username = findViewById(R.id.usernameEt)
+```
+
+## Class Organization
+
+Classes should be organized based on the following, with each section ordered alphabetically.
+1. Constants
+2. Fields
+3. Constructors
+4. Override methods and callbacks (public or private)
+5. Public methods
+6. Private methods
+7. Inner classes or interfaces
+```Java
+public class MainActivity extends Activity {
+
+    private static final String TAG = MainActivity.class.getSimpleName();
+
+    private String mTitle;
+    private TextView mTextViewTitle;
+
+    @Override
+    public void onCreate() {
+        ...
+    }
+
+    public void setTitle(String title) {
+    	mTitle = title;
+    }
+
+    private void setUpView() {
+        ...
+    }
+
+    static class AnInnerClass {
+
+    }
+
+}
 ```
