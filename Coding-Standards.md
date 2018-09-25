@@ -1,7 +1,7 @@
 Beauty. It's all about beauty. Well, and maintenance. And cooperation. 
 
 ![](https://www.sourcetrail.com/blog/images/story_of_coati/pie_chart.png)
-When working in a multi-person project the reality is that other people will have to use your code. Whether they will be modifying it or using the results, it becomes critical to have code that's easy to navigate. When working in a system like Android that has many elements that are common across functionality (concept of views, XML files, etc) it becomes important to have standards so that another user knows exactly where and what to look for. The above pie chart is real and our goal is to minimize it.
+When working in a multi-person project the reality is that other people will have to use your code. Whether they will be modifying it or using the results, it becomes critical to have code that's easy to navigate. When working in a system like Android that has many elements that are common across functionality (concept of views, XML files, etc) it becomes important to have standards so that another user knows exactly where and what to look for. The above pie chart is real and our goal is to minimize it. It may seem tedious to implement these standards, but when you spend two hours trying to understand someone else's function, you will know why they are important.
 
 # XML
 ## View Naming
@@ -9,7 +9,7 @@ When working in a multi-person project the reality is that other people will hav
 Each View will have an Id associated with it. Id must meet the following criteria.
 
 + The user should know exactly what view is being referenced when the name is read
-+ Append the type of view onto the end of the name (for common views, acronyms are allowed)
++ Append the type of view onto the end of the name (for common views, acronyms or abbreviations are allowed, but let's try and use the same acronyms/abbreviations)
 
 Good:
 ```XML
@@ -80,7 +80,8 @@ catch ( Exception e ) { }
 ```
 
 ## Code blocks
-Use standard bracing or the opening brace of a block on the same line as the statement that opens it.
+Use standard bracing. E.g. the opening brace of a block on the same line as the statement that opens it.
+
 Good:
 ```Java
 for (int i = 0; i < 10; i++) {
@@ -93,4 +94,41 @@ for (int i = 0; i < 10; i++)
 {
     ...
 }
+```
+
+## Naming conventions
+When using acronyms, treat the whole thing as one word for camel casing guidelines.
+Good:
+```Java
+class XmlHandler {
+    ...
+}
+```
+Bad:
+```Java
+class XMLHandler {
+    ...
+}
+```
+### Classes
+All classes should be UpperCamelCased with <name><type>. Again, make the names descriptive.
+Good:
+TakeQuizActivity
+ConfirmChoiceFragment
+DatabaseInterface
+
+Extra Bad:
+helperClass
+
+### Functions
+Functions should be lowerCamelCased. Event handlers are named as on<exact view id><event>.
+Good
+```Java
+public void onStartGameBtnPressed(...) { ... }
+public void onModeSelectSpinnerSelectionChanged(...) { ... }
+```
+Bad:
+```Java
+public void startGame(...) { ... }
+public void newSelection(...) { ... }
 ```
