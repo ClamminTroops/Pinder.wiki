@@ -144,7 +144,7 @@ EditText usernameEt = findViewById(R.id.usernameEt);
 Acceptable:
 ```
 EditText et = findViewById(R.id.usernameEt);
-et.getText()toString();
+et.getText().toString();
 // et is never used again
 ```
 Bad:
