@@ -39,7 +39,7 @@ Or if you are lazy, use Crtl/Cmd+Shift+L periodically.
 
 ## Resources
 ### Strings
-Strings should be named based on <location>_<description> where the location is the place where it is used, generally the activity. If it is a generic string, used multiple times throughout the app such as "Done" use "all" for the location. If used specifically 
+Strings should be named based on ```<location>_<description>``` where the location is the place where it is used, generally the activity. If it is a generic string, used multiple times throughout the app such as "Done" use "all" for the location. If used specifically 
 Good:
 ```XML
 <string name="all_save">Save</string>
@@ -111,17 +111,19 @@ class XMLHandler {
 }
 ```
 ### Classes
-All classes should be UpperCamelCased with <name><type>. Again, make the names descriptive.
+All classes should be UpperCamelCased with ```<name><type>```. Again, make the names descriptive.
+
 Good:
-TakeQuizActivity
-ConfirmChoiceFragment
-DatabaseInterface
+
+* TakeQuizActivity
+* ConfirmChoiceFragment
+* DatabaseInterface
 
 Extra Bad:
-helperClass
+* helperClass
 
 ### Functions
-Functions should be lowerCamelCased. Event handlers are named as on<exact view id><event>.
+Functions should be lowerCamelCased. Event handlers are named as ```on<exact view id><event>```.
 Good
 ```Java
 public void onStartGameBtnPressed(...) { ... }
@@ -131,4 +133,21 @@ Bad:
 ```Java
 public void startGame(...) { ... }
 public void newSelection(...) { ... }
+```
+
+### Variables
+Variables should be lowerCamelCased. If variable is an instance of a view, it should share a name with that view Id unless it will be absolutely obvious which view it refers to.
+Good:
+```Java
+EditText usernameEt = findViewById(R.id.usernameEt);
+```
+Acceptable:
+```
+EditText et = findViewById(R.id.usernameEt);
+et.getText()toString();
+// et is never used again
+```
+Bad:
+```Java
+EditText username = findViewById(R.id.usernameEt)
 ```
