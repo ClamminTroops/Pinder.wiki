@@ -4,8 +4,24 @@ Beauty. It's all about beauty. Well, and maintenance. And cooperation.
 When working in a multi-person project the reality is that other people will have to use your code. Whether they will be modifying it or using the results, it becomes critical to have code that's easy to navigate. When working in a system like Android that has many elements that are common across functionality (concept of views, XML files, etc) it becomes important to have standards so that another user knows exactly where and what to look for. The above pie chart is real and our goal is to minimize it. It may seem tedious to implement these standards, but when you spend two hours trying to understand someone else's function, you will know why they are important.
 
 # XML
-## View Naming
+## Views
+### Closing tags
+Use self closing tags.
 
+Good:
+```XML
+<Button
+    ...
+    />
+```
+Bad:
+```XML
+<Button
+    ...
+    >
+</Button>
+```
+### Id Names
 Each View will have an Id associated with it. Id must meet the following criteria.
 
 + The user should know exactly what view is being referenced when the name is read
@@ -24,16 +40,16 @@ Bad:
 <TextView
     android::id="bottomMessage"
     ...
-    </TextView>
+    />
 ```
 
 ## Attribute Ordering
 For XML attributes, each should be on their own line. Order them based on the following:
-* id
-* style
-* layout width and layout height
-* other layout attributes, sorted alphabetically
-* remaining attributes, sorted alphabetically
+1. id
+2. style
+3. layout width and layout height
+4. other layout attributes, sorted alphabetically
+5. remaining attributes, sorted alphabetically
 
 Or if you are lazy, use Crtl/Cmd+Shift+L periodically.
 
@@ -43,7 +59,7 @@ Strings should be named based on ```<location>_<description>``` where the locati
 Good:
 ```XML
 <string name="all_save">Save</string>
-<resource name="mainActivity_confirmStart">Are you sure you want to launch Pinder?"</string>
+<string name="mainActivity_confirmStart">Are you sure you want to launch Pinder?"</string>
 ```
 Bad:
 ```XML
@@ -209,3 +225,80 @@ public class MainActivity extends Activity {
 
 }
 ```
+
+## Function and Line Length
+### Functions
+Functions should not be more than 30 lines long. If you go over, it is a good sign you need to extract your code into more functions. 
+### Lines
+Just because it all _can_ go on one line doesn't mean it _should_. If it looks obnoxiously long, it probably is. Consider a wrap or splitting the code into multiple lines. When splitting parameters or lists, wrap after the comma.
+Good:
+```Java
+public int calculateScore(Context context, SpaceShip ship, int multiplier,
+                              int healthRemaining, Player player) { ... }
+```
+Bad:
+```Java
+login(this, ((EditText) findViewById(R.id.usernameEt)).getText().toString(), ((EditText) findViewById(R.id.passwordEt)).getText().toString();
+```
+
+## Documentation
+### Methods
+All methods which are not Overrides or event handlers need doc strings. For our project, simple descriptions will suffice. No need for parameter list or return value.
+### Other
+Use comments for tricky spots or to explain why a solution was used, but you don't need to fill you code with them.
+
+# Git
+## Branch Naming
+**NOTE: Always run ```git pull``` before you start a new branch**
+
+All branches should be named according to ```<login>/<featureDesc>```.
+
+Good:
+* adt8/createDatabase
+* jpb29/fixMainActivityRecyclerDisplayError
+
+Bad:
+* fixes_stuff
+* databasedStuff
+
+## Commit messages
+**Always** have a commit message. Make them short and descriptive. Bonus points for imperative voice. If you need more descriptive messages or instructions for reviewing, use the comment of the pull request.
+
+Good:
+```Add pictures of pets to PetSelection recycler```
+
+Bad:
+```Fixed counting bug```
+
+## Pull Requests
+### Naming
+Use the name of the branch. If it makes a bad descriptor of your pull request, it was a bad branch name. Sorry bro.
+
+### Philosophy and Length
+Each pull request should specifically address one thing. In general, pull requests should never have more than ~100 lines of code. If you go over this, it is a good sign you tried to do too much within one pull request. If you see an error in a section of you are not working in, you may fix it if it is trivial, if it is not, fix it in another pull request.
+Descriptions of good PRs:
+```Add FAB to add new pets to PetList
+Rename variables in MainActivity```
+Descriptions of bad PRs:
+```Add FAB to add new pets to PetList, renamed variables in MainActivity, and other small fixes
+Anything with the word "other"
+```
+### Pre-submission checklist
+Here are some good questions to ask about your code before you submit a PR. You want to minimize the work for the reviewer:
+1. Does my code work exactly the way I want it to?
+2. Have I tried to break it?
+3. Do I have any extraneous log statements or other debugging items?
+4. Is my code up to standard?
+5. Have I called my parents this week?
+6. Have I completed all documentation?
+
+### The Dependant Pull Request Problem
+You may ask "What if I want to to work on multiple features that are dependant on each other?" Yeah... that's tough. In an ideal world, someone will review your PR immediately and give you feedback so you can get your code to master and branch from there. Unfortunately that's not reality so two things to note:
+1. Try not to work on features that are dependant on each other sequentially. This will allow for someone to get to your pull request before you need to work on that code with another feature.
+2. This will not be possible all of the time. In such case, _branch off of your brach_ and continue working. In your PR description mention the PR that needs to be completed before this one. **NOTE:** By doing this, you are risking having to rework multiple PRs based on feedback given on an earlier one.
+
+### Reviewing 
+Take code reviews seriously! Make sure each PR passes the following checklist.
+1. You can download it and run it as expected with the new feature/fix. **Don't assume it works**
+2. You can read the code and least have a basic understanding of how it works. This doubly makes sure the code is readable and gets you at least slightly familiar should you ever need to work with it.
+3. Code is up to standards.
