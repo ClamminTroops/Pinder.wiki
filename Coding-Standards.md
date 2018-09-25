@@ -4,21 +4,21 @@ Beauty. It's all about beauty. Well, and maintenance. And cooperation.
 When working in a multi-person project the reality is that other people will have to use your code. Whether they will be modifying it or using the results, it becomes critical to have code that's easy to navigate. When working in a system like Android that has many elements that are common across functionality (concept of views, XML files, etc) it becomes important to have standards so that another user knows exactly where and what to look for. The above pie chart is real and our goal is to minimize it. It may seem tedious to implement these standards, but when you spend two hours trying to understand someone else's function, you will know why they are important.
 
 # Table of Contents
-1. [XML](.)  
-    [Views]()  
-    [Attribute Ordering]  
-    [Resources]  
-2. [Java]()  
-    [Exceptions]()  
-    [Code Blocks]()  
-    [Naming Conventions]()  
-    [Class Organization]()  
-    [Function and Line Length]()  
-    [Documentation]()
-3. [Git]()  
-    [Branch Naming]()  
-    [Commit Messages]()  
-    [Pull Requests]()
+1. [XML](https://github.com/ClamminTroops/Pinder/wiki/Coding-Standards#xml)  
+    [Views](https://github.com/ClamminTroops/Pinder/wiki/Coding-Standards#views)  
+    [Attribute Ordering](https://github.com/ClamminTroops/Pinder/wiki/Coding-Standards#attribute-ordering)  
+    [Resources](https://github.com/ClamminTroops/Pinder/wiki/Coding-Standards#resources)  
+2. [Java](https://github.com/ClamminTroops/Pinder/wiki/Coding-Standards#java)  
+    [Exceptions](https://github.com/ClamminTroops/Pinder/wiki/Coding-Standards#exceptions)  
+    [Code Blocks](https://github.com/ClamminTroops/Pinder/wiki/Coding-Standards#code-blocks)  
+    [Naming Conventions](https://github.com/ClamminTroops/Pinder/wiki/Coding-Standards#naming-conventions)  
+    [Class Organization](https://github.com/ClamminTroops/Pinder/wiki/Coding-Standards#class-organization)  
+    [Function and Line Length](https://github.com/ClamminTroops/Pinder/wiki/Coding-Standards#function-and-line-length)  
+    [Documentation](https://github.com/ClamminTroops/Pinder/wiki/Coding-Standards#documentation)
+3. [Git](https://github.com/ClamminTroops/Pinder/wiki/Coding-Standards#git)  
+    [Branch Naming](https://github.com/ClamminTroops/Pinder/wiki/Coding-Standards#branch-naming)  
+    [Commit Messages](https://github.com/ClamminTroops/Pinder/wiki/Coding-Standards#commit-messages)  
+    [Pull Requests](https://github.com/ClamminTroops/Pinder/wiki/Coding-Standards#pull-requests)
 
 # XML
 ## Views
