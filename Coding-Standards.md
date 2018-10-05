@@ -268,7 +268,7 @@ Use comments for tricky spots or to explain why a solution was used, but you don
 ## Branch Naming
 **NOTE: Always run ```git pull``` before you start a new branch**
 
-All branches should be named according to ```<login>/<featureDesc>```.
+All branches should be named according to ```feature/<featureDesc>```.
 
 Good:
 * adt8/createDatabase
